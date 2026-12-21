@@ -1,6 +1,6 @@
 {
   "name": "settingslayer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "离线合并与复用 VS Code 设置",
   "type": "module",
   "private": true,

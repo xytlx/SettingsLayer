@@ -1,6 +1,9 @@
 # SettingsLayer · VS Code 设置继承助手
 
-**0.1.0 · 中文离线单文件 · MIT**
+> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/SettingsLayer/releases/latest)　
+
+
+**0.1.1 · 中文离线单文件 · MIT**
 
 把团队规范、项目约定和个人偏好合成一份 `settings.json`。可以追溯每一项、选择保留哪一层、排除不需要的项，或保存一份以后能重算的私人方案。
 

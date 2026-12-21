@@ -1,4 +1,4 @@
-# SettingsLayer 0.1.0 本地验收记录
+# SettingsLayer 0.1.1 本地验收记录
 
 测试环境为 Windows，Node.js 24.22.3，Playwright 1.62.1。使用独立无头浏览器和临时目录，浏览器上下文断网，入口为本地文件 URL。只使用构造样本。没有打开日常浏览器会话，没有写入实际 VS Code 设置。
 
