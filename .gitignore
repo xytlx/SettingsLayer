@@ -1,0 +1,14 @@
+.qa/
+node_modules/
+*.settingslayer.json
+settings.json
+*.zip
+.env*
+.DS_Store
+Thumbs.db
+*.settingslayer*.json
+settings (*).json
+*.local.json
+*.private.*
+*.pem
+*.key

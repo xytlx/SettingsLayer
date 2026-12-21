@@ -1,0 +1,7 @@
+{
+  /* 项目需要保存时格式化 */
+  "editor.formatOnSave": true,
+  "editor.rulers": [100],
+  "files.exclude": { "**/dist": true },
+  "[markdown]": { "editor.tabSize": 4 }
+}

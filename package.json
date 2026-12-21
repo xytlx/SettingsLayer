@@ -1,0 +1,14 @@
+{
+  "name": "settingslayer",
+  "version": "0.1.0",
+  "description": "离线合并与复用 VS Code 设置",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "e2e": "node tests/browser.cjs"
+  }
+}

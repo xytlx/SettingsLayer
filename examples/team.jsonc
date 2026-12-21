@@ -1,0 +1,9 @@
+{
+  // 团队的初始规范
+  "editor.tabSize": 2,
+  "editor.formatOnSave": false,
+  "editor.insertSpaces": true,
+  "editor.rulers": [80, 120],
+  "files.exclude": { "**/.cache": true },
+  "[markdown]": { "editor.wordWrap": "on" },
+}

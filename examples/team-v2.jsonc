@@ -1,0 +1,10 @@
+{
+  // 用「替换文件」更新第一层，同时保留其他来源
+  "editor.tabSize": 4,
+  "editor.formatOnSave": false,
+  "editor.insertSpaces": true,
+  "editor.rulers": [80],
+  "files.exclude": { "**/.cache": true },
+  "[markdown]": { "editor.wordWrap": "on" },
+  "files.trimTrailingWhitespace": true
+}

@@ -1,0 +1,1010 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 SettingsLayer contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T5hLtwAVLT1MS9Jnyx9ed+t8We0OUkzYkB2xLqWKalk='; style-src 'sha256-ImnJo2mYYhxk3jhBU9rS7ft/PKvvih0o+dLB+FYxmPU='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>SettingsLayer · VS Code 设置继承助手</title>
+<style>:root{
+  --paper:#fff;--ink:#1c2235;--body:#434c63;--muted:#657089;--stroke:#dfe3ee;
+  --purple:#5942d8;--faint:#f0edff;--bg:#f6f7fb;--danger:#b9263d;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-family:"Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.55
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,pre{margin:0}
+body{font-size:.9rem}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,select,.check{cursor:pointer;touch-action:manipulation}
+button,input,select,textarea,.search{
+  border:1px solid #d6dce8;background:var(--paper);border-radius:9px;
+  transition:background .16s,border-color .16s,color .16s,box-shadow .16s
+}
+button{
+  min-height:38px;display:inline-flex;align-items:center;justify-content:center;
+  padding:7px 14px;gap:7px;font-weight:550;font-size:.865rem;color:var(--body);
+  box-shadow:0 1px 2px #24204706;line-height:1.45
+}
+button:hover:not(:disabled),select:hover{color:var(--purple);border-color:#b9aff7;background:#faf9ff}
+button:active:not(:disabled){background:var(--faint)}
+button:disabled{cursor:default;opacity:.43}
+button.quiet,.link,.key,#tabs button,.toggle{background:none;border-color:transparent;box-shadow:none}
+button.quiet,.link{padding:5px 8px}
+button.quiet:hover:not(:disabled),.link:hover:not(:disabled){background:var(--faint);border-color:transparent}
+.primary{color:white;background:var(--purple);border-color:#553ed3;box-shadow:0 2px 4px #4a35c722,inset 0 1px #ffffff26}
+.primary:hover:not(:disabled){background:#4932c3;border-color:#4932c3;color:white;box-shadow:0 3px 8px #4a35c733}
+:focus-visible,.search:focus-within{outline:3px solid #8670ee;outline-offset:2px}
+.icon{width:1.12rem;height:1.12rem;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip:focus{clip-path:none;width:auto;height:auto;top:5px;left:5px;padding:8px;background:white;z-index:2}
+header{background:white;border-bottom:1px solid var(--stroke)}
+.frame{width:min(1280px,93%);margin:auto}
+.bar,.intro,.heading,.filters,.bottom,footer,.previewbar,.inputbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{padding:16px 0;min-height:76px}
+.brand,nav,.actions,.line,.controls,.layerbar,.local,.chip,.search,.stamp,.change,.source,h2,h3,footer span,#tabs{
+  display:flex;align-items:center;gap:10px
+}
+.brand b{font-family:"Segoe UI",Arial,sans-serif;font-size:1.39rem;letter-spacing:-.045em;font-weight:720}
+.brand span{color:var(--muted);border-left:1px solid var(--stroke);padding-left:17px;margin-left:7px;font-size:.9rem}
+.local{color:#18735b;gap:6px;margin-right:6px;font-size:.835rem}
+.local .icon{color:#168464}
+nav,.actions,.controls,.line{flex-wrap:wrap}
+.intro{padding:33px 0 25px}
+h1{font-size:1.85rem;letter-spacing:-.03em;line-height:1.35}
+h2{font-size:1.1rem;gap:9px}
+h2 .icon{color:var(--purple);width:1.32rem;height:1.32rem}
+.chip{padding:3px 9px;background:#eeebff;border-radius:7px;color:var(--purple);font-size:.78rem;font-weight:600;gap:4px}
+.chip .icon{width:15px;height:15px}
+p{color:var(--muted);line-height:1.75}
+.intro p{margin-top:5px}
+.actions{gap:12px;justify-content:flex-end}
+.actions button{padding:10px 17px;font-size:.92rem;min-height:44px}
+.workspace{display:grid;grid-template-columns:308px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--stroke);border-radius:16px;box-shadow:0 3px 9px #24204704,0 1px 2px #24204703;min-width:0}
+aside{min-width:0;display:grid;gap:18px}
+.sources{padding:21px 19px}
+#activeCount,.hint,.bottom,footer,.previewbar span{color:var(--muted);font-size:.81rem}
+.hint{margin:7px 0 18px;line-height:1.65}
+#layers{display:grid;gap:12px}
+.layer{border-radius:12px;border:1px solid var(--stroke);padding:15px 14px 8px;min-width:0}
+.c0{--hue:#6043ce;--tint:#f0ebff}
+.c1{--hue:#215db6;--tint:#eaf3ff}
+.c2{--hue:#087665;--tint:#e1f7ef}
+.c3{--hue:#975619;--tint:#fff3db}
+.c4{--hue:#b5275b;--tint:#fff0f5}
+.layer.off{--hue:#657089;--tint:#e9ecf4;background:#f9fafd;color:var(--muted)}
+.stamp{background:var(--tint);color:var(--hue);border-radius:11px;justify-content:center;width:42px;height:42px}
+.stamp .icon{width:23px;height:23px}
+.name{flex:1;min-width:0;overflow-wrap:anywhere}
+.name strong{font-size:.975rem;display:block}
+.name small,.key small{display:block;color:var(--muted);font-size:.77rem;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.toggle{padding:3px 0;min-width:36px}
+.toggle span{display:block;border-radius:15px;width:36px;height:21px;padding:3px;background:#939bad;transition:background .15s}
+.toggle span:before{content:"";display:block;width:15px;height:15px;background:#fff;box-shadow:0 1px 2px #14183530;border-radius:50%;transition:transform .17s}
+.toggle[aria-pressed=true] span{background:var(--purple)}
+.toggle[aria-pressed=true] span:before{transform:translateX(15px)}
+.toggle:hover:not(:disabled){border-color:transparent;background:none}
+.layerbar{margin:12px -4px 0;padding-top:6px;border-top:1px solid #eef0f6;gap:3px}
+.layerbar button{min-height:31px;padding:4px 7px;font-size:.8rem;color:#5c667d}
+.layerbar button:first-child{margin-right:auto}
+.layerbar .icon{width:16px;height:16px}
+#add{width:100%;border:1px dashed #bbb5e9;color:var(--purple);background:#fbfaff;margin-top:15px;min-height:43px}
+#add:hover:not(:disabled){background:var(--faint)}
+.tip{border:1px solid #e1def9;border-radius:14px;background:#f0effd;padding:17px 20px 12px}
+.tip h3{font-size:.91rem;color:#39375d}
+.tip .icon,.link{color:var(--purple)}
+.tip p{font-size:.835rem;margin:6px 0;color:#606582}
+.tip .link{padding:3px 0;font-size:.82rem;min-height:28px;gap:4px}
+.tip .link .icon{width:13px}
+.results{overflow:hidden;--pad:23px;--cols:minmax(0,2.35fr) minmax(0,1.48fr) minmax(100px,.86fr) minmax(114px,.85fr)}
+.results>.heading{padding:17px var(--pad) 13px}
+.controls{gap:3px}
+.controls button{font-size:.824rem;min-height:34px}
+#json{margin-left:9px;padding:6px 12px}
+.filters{padding:2px var(--pad) 15px}
+#tabs{gap:4px;flex-wrap:wrap}
+#tabs button{gap:7px;font-size:.85rem;font-weight:550;color:#59647c;padding:6px 11px;min-height:36px}
+#tabs button span{font-family:"Segoe UI",sans-serif;font-size:.765rem;line-height:1.55;min-width:20px;padding:0 5px;border-radius:6px;background:#f0f2f7}
+#tabs [data-filter=conflict] span{color:#975307;background:#fff1d8}
+#tabs [aria-pressed=true]{background:var(--faint);color:var(--purple)}
+#tabs [aria-pressed=true] span{background:#ded8ff;color:#5133c7}
+#tabs button:hover{border-color:transparent}
+.search{height:36px;padding:0 10px;gap:7px;width:214px;max-width:100%;color:#768098}
+.search input{border:0;outline:none;box-shadow:none;padding:0;width:100%;background:none;color:var(--body);font-size:.845rem}
+.search input::placeholder{color:var(--muted)}
+.columns,.row{display:grid;grid-template-columns:var(--cols);align-items:center;gap:14px;padding:0 var(--pad)}
+.columns{background:#f7f8fc;color:#5c6680;border-block:1px solid #e7eaf2;font-size:.81rem;min-height:41px;font-weight:550}
+.columns span:first-child{padding-left:22px}
+.item{border-bottom:1px solid #ecedf4}
+.item:hover,.item:has([aria-expanded=true]){background:#fafbff}
+.row{min-height:61px;padding-block:10px;font-size:.88rem;overflow-wrap:anywhere}
+.row>*{min-width:0}
+.key{justify-content:flex-start;text-align:left;gap:7px;font:550 .89rem/1.55 var(--mono);color:#28314a;padding:0;overflow-wrap:anywhere}
+.key>span{min-width:0}
+.key .icon{color:#8490aa;width:14px;height:15px;stroke-width:2}
+.key .conflict{flex:none;display:inline-flex;justify-content:center;align-items:center;background:#fff1d8;border-radius:6px;width:21px;height:21px}
+.key .conflict .icon{color:#b46305;stroke-width:2.3;width:14px}
+.key:hover:not(:disabled){border-color:transparent;background:none}
+.change{gap:8px;font:.89rem/1.5 var(--mono);flex-wrap:wrap}
+.change del{color:#6e7890}
+.change .icon{width:15px;color:#8994ac}
+code{font:600 .89rem/1.5 var(--mono);color:#25324a}
+.change del~code{color:#5135c2}
+.source{display:inline-flex;background:var(--tint);color:var(--hue);font-size:.79rem;gap:6px;padding:3px 9px;border-radius:6px;min-width:0;max-width:100%;font-weight:550}
+.source:before{content:"";height:6px;width:6px;background:currentColor;border-radius:50%;flex:none}
+.select{position:relative}
+.select .icon{position:absolute;top:50%;transform:translateY(-50%);right:8px;pointer-events:none;width:15px;color:#5a6680}
+select{appearance:none;width:100%;min-height:34px;padding:6px 25px 6px 10px;border-radius:7px;border-color:#dfe3ed;font-size:.82rem;color:var(--body);text-overflow:ellipsis}
+.selected select{color:var(--purple);border-color:#c4bafc;background:#f7f5ff}
+.omitted .key,.omitted code{color:var(--muted)}
+.trace{margin:0 var(--pad) 16px;background:#f0f2fa;padding:15px 18px;border-radius:10px;font-size:.84rem}
+.trace>div{display:grid;align-items:baseline;grid-template-columns:minmax(85px,22%) 1fr;justify-items:start;gap:12px;margin-top:10px}
+.trace pre{min-width:0}
+.bottom{min-height:48px;padding:10px var(--pad)}
+.empty{padding:60px 10px;text-align:center;color:var(--muted)}
+.warning{background:#fff6e3;color:#854a0c;padding:12px 15px;border-radius:9px;font-size:.865rem;overflow-wrap:anywhere}
+.results .warning{margin:0 var(--pad) 12px}
+footer{padding:22px 0 36px}
+footer span{gap:6px}
+footer .icon{width:15px}
+dialog{border:0;outline:none;box-shadow:0 22px 100px #14143340;width:min(620px,94vw);max-height:92dvh;border-radius:16px;padding:22px 25px;color:inherit;overflow:auto;overflow-wrap:anywhere}
+dialog::backdrop{background:#18203966}
+dialog .heading{margin-bottom:12px;flex-wrap:nowrap}
+dialog h2{font-size:1.23rem}
+dialog p{color:var(--body)}
+#content{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#content .actions{margin-top:5px}
+.field,.inputbar{font-weight:600}
+.field{display:grid;gap:7px}
+.field input{padding:10px 12px;font-weight:400;width:100%}
+.inputbar button{font-size:.82rem;min-height:34px;padding:5px 10px}
+textarea,pre{font:.9rem/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{padding:13px;resize:vertical;width:100%;height:clamp(150px,32vh,360px);background:#f9faff;margin-top:-6px;tab-size:2}
+textarea+.hint{margin:-5px 0 0}
+[role=alert]:empty{display:none}
+[role=alert]{color:var(--danger);background:#fff1f3;padding:10px;border-radius:9px}
+.actions .danger{margin-right:auto;color:var(--danger)}
+.check{display:flex;align-items:flex-start;gap:9px}
+.check input{accent-color:var(--purple);width:18px;height:18px;flex:none;margin:2px 0 0}
+#preview{max-height:42vh;padding:16px;background:#21243c;color:#f3f4ff;border-radius:11px;overflow:auto;tab-size:2}
+.help h3:not(:first-child){margin-top:18px}
+.help p{margin:5px 0}
+#notice{position:fixed;z-index:1;bottom:26px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 23px;background:#252442;color:white;border-radius:12px;box-shadow:0 4px 12px #30297126;pointer-events:none}
+
+@media(max-width:1199px){
+  .frame{width:95%}
+  .workspace{grid-template-columns:270px minmax(0,1fr);gap:14px}
+  .sources{padding:17px 14px}
+  .results{--pad:16px;--cols:minmax(0,1.9fr) minmax(0,1.16fr) 96px 106px}
+  .row,.columns{gap:9px}
+  .brand span{display:none}
+  .key,code,.change{font-size:.83rem}
+  .change{gap:5px}
+  .search{width:175px}
+  #tabs button{padding-inline:7px}
+}
+@media(max-width:960px){
+  .frame{width:94%}
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  .tip{display:none}
+  #layers{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+  .intro{padding:22px 0}
+  .intro p{font-size:.84rem}
+  .intro .actions{gap:8px}
+  .intro .actions button{font-size:.85rem;padding-inline:11px}
+  .local{display:none}
+  .layer{padding:12px}
+  .layer .line{gap:7px}
+  .stamp{width:34px;height:34px}
+  .name small{font-size:.72rem}
+  .name strong{font-size:.88rem}
+  .bar{padding:12px 0}
+  .results{--cols:minmax(0,2fr) minmax(0,1.15fr) 100px 112px}
+}
+@media(max-width:720px){
+  .frame{width:92%}
+  .bar,.intro{gap:14px}
+  .brand{flex-wrap:wrap;gap:7px}
+  .brand span{display:block;border:0;padding:0;font-size:.79rem;margin:0}
+  .brand b{font-size:1.2rem}
+  .brand svg{width:30px;height:31px}
+  nav,.intro .actions,.filters,.search{width:100%}
+  nav{gap:5px;justify-content:space-between}
+  nav button,nav button.quiet{font-size:.8rem;padding:6px;gap:5px}
+  .intro .actions button{flex:auto}
+  .intro p{font-size:.85rem}
+  h1{font-size:1.55rem}
+  .columns{display:none}
+  .results .heading{padding-block:13px}
+  .controls{gap:1px;flex-wrap:wrap}
+  .controls button,#json{padding:4px;font-size:.79rem}
+  .filters{border-bottom:1px solid var(--stroke)}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .key,.change{grid-column:1/-1;flex-wrap:wrap;min-height:28px;font-size:.91rem}
+  .key>span:first-of-type{max-width:84%}
+  .change{padding-left:22px}
+  .row>div:nth-child(3){padding-left:22px}
+  .trace>div{display:flex;flex-wrap:wrap}
+  #tabs{gap:0}
+  #tabs button{font-size:.8rem;padding-inline:5px;gap:4px}
+  #tabs button span{min-width:16px;padding:0 3px}
+  dialog{padding:16px}
+  .actions button{font-size:.85rem;padding:9px}
+  .layer{padding-block:10px 6px}
+  .layerbar{margin-top:7px;padding-top:3px}
+}
+@media(max-width:480px){
+  .layerbar{margin:5px 0 0}
+  .bar .brand span{font-size:.73rem}
+  .layer .line{gap:12px}
+  .heading h2{font-size:1rem}
+  .heading{gap:8px}
+  .results{--pad:12px}
+  #layers{gap:8px}
+  .sources{padding:14px}
+  .hint{margin-bottom:12px}
+  .actions .danger{margin-right:0}
+  .actions{gap:7px}
+  .results .controls button.quiet .icon{display:none}
+}
+@media(pointer:coarse){
+  button,.layerbar button,.controls button,select,.toggle,#tabs button{min-height:44px}
+  .layerbar button,.toggle{min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#results" class="skip">跳至合并结果</a>
+<header>
+  <div class="frame bar">
+    <div class="brand">
+      <svg width="39" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <path fill="#5140c1" d="M2 26 20 16l18 10v3L20 39 2 29Z"/>
+        <path fill="#7160ed" d="M2 18 20 8l18 10v3L20 31 2 21Z" stroke="white" stroke-width="1.8"/>
+        <path fill="#9883ff" d="M2 11 20 1l18 10v3L20 24 2 14Z" stroke="white" stroke-width="1.8"/>
+        <path fill="#6952e4" d="m20 1 18 10-18 10L2 11Z"/>
+      </svg>
+      <b>SettingsLayer</b>
+      <span>VS Code 设置继承助手</span>
+    </div>
+    <nav aria-label="方案操作">
+      <span class="local"><i data-i="shield"></i>仅本机处理</span>
+      <button class="quiet" id="help"><i data-i="help"></i>使用说明</button>
+      <button id="open"><i data-i="folder"></i>打开方案</button>
+      <button id="save"><i data-i="save"></i>保存方案</button>
+    </nav>
+  </div>
+</header>
+<main class="frame">
+  <div class="intro">
+    <div>
+      <div class="line"><h1>合并设置</h1><span id="demo" class="chip"><i data-i="lab"></i>示例方案</span></div>
+      <p id="guide">按优先级合并多个 settings.json，逐项确认最终值。</p>
+    </div>
+    <div class="actions">
+      <button id="start"><i data-i="file"></i><span>用我的设置</span></button>
+      <button class="primary" id="export"><i data-i="download"></i>导出 settings.json</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <aside>
+      <section class="panel sources">
+        <div class="heading">
+          <h2><i data-i="layers"></i>设置来源</h2>
+          <span id="activeCount"></span>
+        </div>
+        <p class="hint">按从上到下的顺序合并，越靠下优先级越高。</p>
+        <div id="layers"></div>
+        <button id="add"><i data-i="plus"></i>添加来源</button>
+      </section>
+      <section class="tip">
+        <h3><i data-i="refresh"></i>下次如何更新？</h3>
+        <p>保存方案后，下次打开它，编辑任一来源并替换文件，即可重新合并。</p>
+        <button id="rules" class="link">查看合并规则 <i data-i="right"></i></button>
+      </section>
+    </aside>
+    <section class="panel results" id="results" tabindex="-1">
+      <div class="heading">
+        <h2><i data-i="merge"></i>合并结果</h2>
+        <div class="controls">
+          <button class="quiet" id="undo" title="撤销 (Ctrl+Z)"><i data-i="undo"></i>撤销</button>
+          <button class="quiet" id="redo" title="重做 (Ctrl+Y)"><i data-i="redo"></i>重做</button>
+          <button id="json"><i data-i="code"></i>预览 JSON</button>
+        </div>
+      </div>
+      <div id="stale" class="warning" hidden></div>
+      <div id="risk" class="warning" hidden></div>
+      <div class="filters">
+        <div id="tabs" role="group" aria-label="筛选设置"></div>
+        <label class="search"><i data-i="search"></i><input id="search" type="search" aria-label="搜索设置项" placeholder="搜索设置项…" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="columns" aria-hidden="true"><span>设置项</span><span>值的变化</span><span>采用来源</span><span>处理方式</span></div>
+      <div id="rows"></div>
+      <div class="bottom"><span id="count" role="status"></span><button id="more" hidden>显示更多</button><span>点击设置项查看各层的值</span></div>
+    </section>
+  </div>
+  <footer><span><i data-i="lock"></i>离线运行 · 不上传内容，不修改原文件</span><span>SettingsLayer v0.1.0 · MIT</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+  <div class="heading"><h2 id="title"></h2><button class="quiet" id="close" aria-label="关闭"><i data-i="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>请用启用 JavaScript 的现代浏览器打开此文件。</noscript>
+<script type="module">// Parsing never evaluates input. Dictionaries are prototype-free, including nested settings.
+const dict = () => Object.create(null)
+const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
+export function same(a,b) {
+  if (a === b) return true
+  if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every((v,i)=>same(v,b[i]))
+  if (!object(a) || !object(b)) return false
+  const keys = Object.keys(a)
+  return keys.length === Object.keys(b).length && keys.every(k=>Object.hasOwn(b,k) && same(a[k],b[k]))
+}
+const check = (ok, message) => { if (!ok) throw new Error(message) }
+
+export function parse(text, limit = 524288) {
+  check(typeof text === 'string' && text.length <= limit, '文件过大或不是文本。请缩小后重试。')
+  let pos = text.startsWith('\uFEFF') ? 1 : 0
+  let nodes = 0
+  const token = /true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y
+  const quoted = /"(?:[^"\\\x00-\x1F]|\\(?:["\\/bfnrt]|u[\da-fA-F]{4}))*"/y
+
+  function fail(message, index = pos) {
+    const lines = text.slice(0, index).split(/\r\n?|\n/)
+    const err = new Error(`第 ${lines.length} 行，第 ${lines.at(-1).length + 1} 列 · ${message}`)
+    err.index = index
+    throw err
+  }
+  function skip() {
+    for (;;) {
+      if (/[ \r\n\t]/.test(text[pos])) { pos++; continue }
+      if (text.startsWith('//', pos)) {
+        pos += 2
+        while (pos < text.length && !/[\r\n]/.test(text[pos])) pos++
+      } else if (text.startsWith('/*', pos)) {
+        const end = text.indexOf('*/', pos + 2)
+        if (end === -1) fail('请用 */ 结束块注释。')
+        pos = end + 2
+      } else return
+    }
+  }
+  function string() {
+    quoted.lastIndex = pos
+    const match = quoted.exec(text)
+    if (!match) fail('请检查双引号和转义字符，路径中的反斜杠要写两次。')
+    pos = quoted.lastIndex
+    return JSON.parse(match[0])
+  }
+  function read(depth) {
+    if (depth > 48) fail('嵌套超过 48 层，请简化内容。')
+    if (++nodes > 100000) fail('内容过多，请拆分文件。')
+    skip()
+    const c = text[pos]
+    if (c === '"') return string()
+    if (c === '{' || c === '[') {
+      const isMap = c === '{'
+      const out = isMap ? dict() : []
+      const end = isMap ? '}' : ']'
+      pos++
+      skip()
+      while (text[pos] !== end) {
+        if (pos === text.length) fail('请补上 ' + end)
+        if (isMap) {
+          const start = pos
+          if (text[pos] !== '"') fail('请用英文双引号包住键名。')
+          const key = string()
+          if (Object.hasOwn(out, key)) fail('键名重复，请只保留一次。', start)
+          skip()
+          if (text[pos] !== ':') fail('键名后缺少英文冒号。')
+          pos++
+          out[key] = read(depth+1)
+        } else out.push(read(depth+1))
+        skip()
+        if (text[pos] === end) break
+        if (text[pos] !== ',') fail('请检查是否缺少英文逗号或 ' + end)
+        pos++
+        skip()
+      }
+      pos++
+      return out
+    }
+    token.lastIndex = pos
+    const match = token.exec(text)
+    if (!match) fail('此处需要一个 JSON 值，文本请用双引号。')
+    const v = JSON.parse(match[0])
+    if (typeof v === 'number' && (!Number.isFinite(v) || (Number.isInteger(v) && !Number.isSafeInteger(v))))
+      fail('数字超出可安全表示的范围。')
+    pos = token.lastIndex
+    return v
+  }
+  skip()
+  if (text[pos] !== '{') fail('请粘贴完整的设置对象，开头应为 {。')
+  const value = read(0)
+  skip()
+  if (pos !== text.length) fail('结束大括号后还有多余内容。')
+  return value
+}
+
+function only(o, names) {
+  return object(o) && Object.keys(o).every(k => names.includes(k))
+}
+
+function sources(plan) {
+  check(only(plan, ['format','layers','rules']) && plan.format === 'SettingsLayer/1' &&
+    Array.isArray(plan.layers) && Array.isArray(plan.rules), '方案格式不正确。设置文件请用「添加来源」打开。')
+  check(plan.layers.length <= 16, '方案最多容纳 16 个来源。')
+  const ids = new Set(['auto','omit']), names = new Set()
+  let size = 0
+  return plan.layers.map(layer => {
+    check(only(layer,['id','name','text','enabled','demo']) && typeof layer.id === 'string' &&
+      /^[a-zA-Z0-9_-]{1,64}$/.test(layer.id) && !ids.has(layer.id) &&
+      typeof layer.enabled === 'boolean' && (!Object.hasOwn(layer,'demo') || typeof layer.demo === 'boolean') &&
+      typeof layer.text === 'string','来源标识重复或格式错误。')
+    const {id,name,text} = layer
+    check(typeof name === 'string' && name.length <= 32 && name.trim() === name && name &&
+      !/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/.test(name) && !names.has(name),
+      '来源名称需为 1 至 32 个字符，不能重名或含控制字符。')
+    ids.add(id)
+    names.add(name)
+    size += text.length
+    check(size <= 1048576, '方案内的设置总长度超过 1048576，请拆分。')
+    try {
+      const value = parse(text)
+      check(value.format !== 'SettingsLayer/1', '这是方案文件，请从「打开方案」导入。')
+      return {...layer,value}
+    } catch (err) {
+      err.message = name + ' · ' + err.message
+      throw err
+    }
+  })
+}
+
+// Deliberately conservative. Never use the scan as proof of anonymization.
+const credential = /token|passw(?:or)?d|passphrase|(?:^|[._-])pwd$|secret|api[._-]?key|access[._-]?key|authorization|credential|private[._-]?key|cookie|client[._-]?key|connectionstring|auth[._-]?key/i
+const personal = /\b[a-z]:[\\/]|\\\\[^\\]+\\|(?:^|[\s"'=])(?:~?\/[^/]|%userprofile%|\$home)|file:\/\/|:\/\/[^/\s]+@|(?:key|token|auth|sig|password|passwd|pwd|secret)\s*[:=]|\b(?:bearer|basic)\s+\S|(?:gh[pousr]_|github_pat_|sk-|AKIA)[\w-]{8,}|-----BEGIN .*PRIVATE KEY|[\w.+-]@[\w.-]+\.[a-z]{2,}/i
+const editorKeys = new Set(['editor.tokenColorCustomizations','editor.semanticTokenColorCustomizations','editor.maxTokenizationLineLength'])
+const privateKey = k => (!editorKeys.has(k) && credential.test(k)) || personal.test(k)
+function risky(value) {
+  if (Array.isArray(value)) return value.some(risky)
+  if (object(value)) return Object.entries(value).some(([k,v])=> privateKey(k) || risky(v))
+  return typeof value === 'string' && personal.test(value)
+}
+
+// Only mixed-type histories need an atomic fold. A scalar clears all earlier children.
+function overlay(before, next) {
+  if (!object(before) || !object(next)) return next
+  const out = Object.assign(dict(),before)
+  for (const [key,value] of Object.entries(next)) out[key] = overlay(before[key],value)
+  return out
+}
+
+export function decide(plan,path,choice) {
+  const rules = plan.rules.filter(r=>!same(r.path,path))
+  if (choice !== 'auto') rules.push({path,choice})
+  return {...plan,rules}
+}
+
+export function analyze(plan) {
+  const layers = sources(plan)
+  const rules = new Map()
+  for (const rule of plan.rules) {
+    check(only(rule,['path','choice']) && Array.isArray(rule.path) && rule.path.length > 0 &&
+      rule.path.length <= 48 && rule.path.every(k=>typeof k === 'string') &&
+      typeof rule.choice === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(rule.choice) && rule.choice !== 'auto',
+      '方案中的规则格式错误。')
+    const key = JSON.stringify(rule.path)
+    check(!rules.has(key), '同一项存在重复规则。')
+    rules.set(key,rule)
+  }
+  const rows = []
+  let work = 0
+  function walk(path, entries) {
+    const key = JSON.stringify(path)
+    work += key.length
+    check(work <= 4000000 && rows.length < 12000, '设置路径过多或过长，请拆成多个方案。')
+    const choice = rules.get(key)?.choice ?? 'auto'
+    if (choice === 'auto' && entries.every(e=>object(e.value))) {
+      const groups = new Map()
+      for (const {id,value} of entries) {
+        for (const [k,v] of Object.entries(value)) {
+          if (!groups.has(k)) groups.set(k,[])
+          groups.get(k).push({id,value:v})
+        }
+      }
+      if (groups.size || !path.length) {
+        const full = dict(), safe = dict()
+        for (const [k,group] of groups) {
+          const child = walk([...path,k],group)
+          if (child.full !== undefined) full[k] = child.full
+          if (child.safe !== undefined) safe[k] = child.safe
+        }
+        // Never recreate a branch whose last setting was excluded.
+        return {
+          full: !path.length || Object.keys(full).length ? full : undefined,
+          safe: !path.length || Object.keys(safe).length ? safe : undefined
+        }
+      }
+    }
+    const picked = entries.find(e=>e.id === choice)
+    if (choice === 'omit' || picked) rules.delete(key)
+    const auto = entries.reduce((v,e)=>overlay(v,e.value), undefined)
+    const value = choice === 'omit' ? undefined : picked ? picked.value : auto
+    const privatePath = path.some(privateKey)
+    const hidden = privatePath || entries.some(e=>risky(e.value))
+    const sensitive = value !== undefined && (privatePath || risky(value))
+    rows.push({path,entries,choice,auto,value,sensitive,private:hidden,
+      winner: picked?.id ?? entries.at(-1).id,
+      composite: !picked && !same(auto,entries.at(-1).value),
+      conflict: entries.some(e=>!same(e.value,entries[0].value))})
+    return {full:value,safe:sensitive ? undefined : value}
+  }
+  const results = walk([],layers.filter(l=>l.enabled).map(({id,value})=>({id,value})))
+  return {...results,rows,layers,stale:[...rules.values()]}
+}
+
+export function exportSettings(report, includeSensitive = false) {
+  check(!report.stale.length, '有失效的选择，请恢复原来源或清除失效选择。')
+  return JSON.stringify(includeSensitive ? report.full : report.safe,null,2)+'\n'
+}
+
+export function loadPlan(text) {
+  const plan = parse(text, 8388608)
+  analyze(plan)
+  return plan
+}
+
+export function demoPlan() {
+  const demo = (id,name,text) => ({id,name,text,enabled:true,demo:true})
+  return { format:'SettingsLayer/1', rules:[], layers:[
+    demo('team','团队规范',`{
+  // 团队的基础设置
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.fontSize": 14,
+  "files.autoSave": "off",
+  "editor.rulers": [80, 120],
+  "files.trimTrailingWhitespace": true,
+  "files.exclude": { "**/.cache": true },
+}`),
+    demo('project','项目设置',`{
+  /* 项目用四个空格缩进 */
+  "editor.tabSize": 4,
+  "editor.rulers": [100],
+  "editor.formatOnSave": true,
+  "files.exclude": { "**/dist": true },
+  "[markdown]": { "editor.wordWrap": "on" }
+}`),
+    demo('personal','个人偏好',`{
+  "editor.fontSize": 16,
+  "files.autoSave": "afterDelay",
+  "editor.minimap.enabled": false,
+  "workbench.colorTheme": "Default Dark Modern"
+}`)
+  ]}
+}
+
+export function planText(plan) {
+  const text = JSON.stringify(plan,null,2)+'\n'
+  loadPlan(text)
+  return text
+}
+
+
+const $ = id=>document.getElementById(id)
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const icons = {
+  layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  merge:'M5 4v3q0 5 7 5t7 5v3M19 4v3q0 5-7 5M15 17l4 4 4-4M2 4h6M16 4h6',
+  help:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
+  shield:'M12 2 3.5 5.5v6q.5 7 8.5 10.5 8-3.5 8.5-10.5v-6zM8 12l2.7 2.7L16 9',
+  save:'M5 3h12l4 4v12q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 21v-8h10v8M8 3v5h7V3',
+  folder:'M2 8V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V8ZM3 10h18',
+  lab:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+  plus:'M12 5v14M5 12h14',file:'M14 2H6q-2 0-2 2v16q0 2 2 2h12q2 0 2-2V8l-6-6v6h6M9 15h6m-3-3v6',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  undo:'M9 5 3 11l6 6M4 11h10q7 0 7 8',redo:'M15 5l6 6-6 6M20 11H10q-7 0-7 8',
+  code:'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
+  lock:'M7 10V7a5 5 0 0 1 10 0v3M5 10h14q2 0 2 2v7q0 2-2 2H5q-2 0-2-2v-7q0-2 2-2ZM12 14v3',
+  right:'M9 5l7 7-7 7',down:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',
+  close:'M6 6l12 12M18 6 6 18',search:'M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l6 6',
+  refresh:'M4 10a8 8 0 0 1 14-4l2 2V3M20 8h-5M20 14a8 8 0 0 1-14 4l-2-2v5M4 16h5',
+  team:'M5 8a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M2 20v-1q0-5 6.5-5t6.5 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 15q4 .5 4 5',
+  person:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21q0-6 8-6t8 6',
+  edit:'M15 5l4 4M4 15 16 3q1-1 2 0l1 1q1 1 0 2L10 19l-6 1zM14 21h7',
+  arrow:'M4 12h16m-6-6 6 6-6 6',
+  conflict:'M3 8h17l-4-4M21 16H4l4 4',warn:'M12 3 1 21h22ZM12 10v4m0 3v.1'
+}
+const icon = id=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[id]}"/></svg>`
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
+const modal = $('modal')
+let plan = demoPlan(), report = analyze(plan)
+let filter = 'all', limit = 80, expanded = new Set(), timer
+const past = [], future = []
+const demoActive = ()=>plan.layers.some(l=>l.demo)
+const byId = id=>report.layers.find(l=>l.id===id)
+const label = path=>path.map(k=>k || '""').join(' › ')
+const short = (s,n=100)=>s.length>n ? s.slice(0,n)+'…' : s
+const compact = v=>short(JSON.stringify(v),55)
+const styleOf = id=>{
+  const i = ['team','project','personal'].indexOf(id)
+  if (i>=0) return i
+  const color = /^L([0-4])-/.exec(id)
+  return color ? Number(color[1]) : id.charCodeAt(0)%5
+}
+function newId(layers) {
+  const used=layers.map(l=>styleOf(l.id))
+  const color=[0,1,2,3,4].find(c=>!used.includes(c))??layers.length%5
+  return 'L'+color+'-'+crypto.randomUUID()
+}
+function tell(msg) {
+  clearTimeout(timer)
+  $('notice').textContent=msg
+  $('notice').hidden=false
+  timer=setTimeout(()=>$('notice').hidden=true,3500)
+}
+function apply(next,msg,reset=false) {
+  const evaluated=analyze(next)
+  past.push(plan)
+  if(past.length>50) past.shift()
+  future.length=0
+  plan=next
+  report=evaluated
+  if (reset) resetView()
+  expanded.clear()
+  render()
+  if(msg) tell(msg)
+}
+function travel(from,to,msg) {
+  if (!from.length) return
+  to.push(plan)
+  plan=from.pop()
+  report=analyze(plan)
+  expanded.clear()
+  resetView()
+  render()
+  tell(msg)
+}
+$('undo').onclick=()=>travel(past,future,'已撤销')
+$('redo').onclick=()=>travel(future,past,'已重做')
+document.addEventListener('keydown',e=>{
+  if(modal.open || e.target.matches('input,textarea,select') || !(e.ctrlKey||e.metaKey)) return
+  if(['z','y'].includes(e.key.toLowerCase())){
+    e.preventDefault()
+    $(e.shiftKey || e.key.toLowerCase()==='y'?'redo':'undo').click()
+  }
+})
+
+function layerCard(layer,i) {
+  const {id,name,enabled,value}=layer
+  const n=esc(name), color=styleOf(id)
+  const toggle=(enabled?'停用 ':'启用 ')+n
+  return `<article class="layer c${color} ${enabled?'':'off'}" data-index="${i}">
+    <div class="line">
+      <span class="stamp">${icon(['team','folder','person','layers','layers'][color])}</span>
+      <div class="name"><strong>${n}</strong><small>${Object.keys(value).length} 个顶层键${layer.demo?' · 示例':''}</small></div>
+      <button class="toggle" aria-label="${toggle}" title="${toggle}" data-action="toggle" aria-pressed="${enabled}"><span></span></button>
+    </div>
+    <div class="layerbar">
+      <button class="quiet" data-action="edit" aria-label="编辑 ${n}">${icon('edit')}编辑</button>
+      <button class="quiet" data-action="up" title="上移 ${n}" aria-label="上移 ${n}" ${!i?'disabled':''}>${icon('up')}</button>
+      <button class="quiet" data-action="down" title="下移 ${n}" aria-label="下移 ${n}" ${i===plan.layers.length-1?'disabled':''}>${icon('down')}</button>
+    </div>
+  </article>`
+}
+$('layers').onclick=e=>{
+  const btn=e.target.closest('button')
+  if(!btn)return
+  const i=Number(btn.closest('article').dataset.index), act=btn.dataset.action
+  if(act==='edit') return editLayer(i)
+  const layers=[...plan.layers]
+  const j=act==='toggle'?i:i+(act==='up'?-1:1)
+  if(act==='toggle') layers[i]={...layers[i],enabled:!layers[i].enabled}
+  else [layers[i],layers[j]]=[layers[j],layers[i]]
+  apply({...plan,layers},'已重新合并')
+  document.querySelector(`[data-index="${j}"] [data-action="${act}"]`)?.focus({preventScroll:true})
+}
+function badge(id) {
+  return `<span class="source c${styleOf(id)}">${esc(byId(id).name)}</span>`
+}
+function trace(r) {
+  const entry=(id,value)=>`<div>${badge(id)}<pre>${r.private?'已隐藏，请在来源中查看':esc(JSON.stringify(value,null,2))}</pre></div>`
+  return `<div class="trace"><strong>各层原值 · 由低到高</strong>
+    ${r.entries.map(e=>entry(e.id,e.value)).join('')}
+    <div>优先级合并后<pre>${r.private?'已隐藏':esc(JSON.stringify(r.auto,null,2))}</pre></div>
+    <div>最终值<pre>${r.value===undefined?'已排除':r.private?'已隐藏':esc(JSON.stringify(r.value,null,2))}</pre></div>
+  </div>`
+}
+function rowHTML(r,i) {
+  const open=expanded.has(i), name=esc(label(r.path)), single=esc(r.path.at(-1)||'""')
+  const isOmit=r.choice==='omit', pinned=!isOmit&&r.choice!=='auto'
+  const changed=r.conflict||pinned
+  const before=pinned?r.auto:r.entries.at(-2)?.value
+  const option=(v,s)=>`<option value="${esc(v)}" ${r.choice===v?'selected':''}>${esc(s)}</option>`
+  const value=isOmit?'已排除':r.private?'已隐藏':esc(compact(r.value))
+  const diff=changed&&!r.private&&!isOmit&&before!==undefined&&!same(before,r.value)
+  return `<article class="item ${isOmit?'omitted':''}" data-row="${i}"><div class="row">
+    <button class="key" data-expand aria-expanded="${open}" aria-label="${open?'收起':'展开'} ${name}">
+      ${icon(open?'down':'right')}
+      <span>${r.path.length>1?'<small>'+esc(label(r.path.slice(0,-1)))+'</small>':''}${single}</span>
+      ${r.conflict?'<span class="conflict" title="各层的值不同">'+icon('conflict')+'<span class="sr">冲突</span></span>':''}
+      ${r.private?icon('lock'):''}
+    </button>
+    <div class="change">${diff?`<del>${esc(compact(before))}</del>${icon('arrow')}`:''}<code>${value}</code></div>
+    <div>${isOmit?'—':r.composite?'多层合并':badge(r.winner)}</div>
+    <div class="select ${r.choice!=='auto'?'selected':''}">
+      <select aria-label="处理 ${name}">
+      ${option('auto','按优先级')}
+      ${r.entries.map(e=>option(e.id,'保留 · '+byId(e.id).name)).join('')}
+      ${option('omit','排除此项')}</select>${icon('down')}
+    </div>
+  </div>${open?trace(r):''}</article>`
+}
+const filters=[
+  ['all','全部',()=>true],['conflict','冲突',r=>r.conflict],
+  ['manual','已调整',r=>r.choice!=='auto'],['private','隐私',r=>r.private]
+]
+function resetView(){filter='all'; $('search').value=''; limit=80}
+function renderRows() {
+  const query=$('search').value.trim().toLowerCase()
+  const test=filters.find(f=>f[0]===filter)[2]
+  const found=report.rows.map((r,i)=>[r,i]).filter(([r])=>test(r)&&label(r.path).toLowerCase().includes(query))
+  $('tabs').innerHTML=filters.map(([k,n,fn])=>`<button data-filter="${k}" aria-pressed="${filter===k}">${n} <span>${report.rows.filter(fn).length}</span></button>`).join('')
+  const empty=report.rows.length?'没有匹配项。<button class="link" id="clear">清除筛选</button>':'请添加或启用含设置的来源。'
+  $('rows').innerHTML=found.slice(0,limit).map(([r,i])=>rowHTML(r,i)).join('')||`<div class="empty">${empty}</div>`
+  if($('clear')) $('clear').onclick=()=>{resetView();renderRows()}
+  $('count').textContent=`显示 ${Math.min(limit,found.length)} / ${found.length} 项`
+  $('more').hidden=limit>=found.length
+}
+$('search').oninput=()=>{limit=80;renderRows()}
+$('more').onclick=()=>{limit+=80;renderRows()}
+$('tabs').onclick=e=>{
+  const btn=e.target.closest('button')
+  if(!btn)return
+  filter=btn.dataset.filter
+  limit=80
+  renderRows()
+  document.querySelector(`[data-filter="${filter}"]`).focus({preventScroll:true})
+}
+$('rows').onclick=e=>{
+  const btn=e.target.closest('[data-expand]')
+  if(!btn)return
+  const i=Number(btn.closest('article').dataset.row)
+  if(expanded.has(i)) expanded.delete(i)
+  else expanded.add(i)
+  renderRows()
+  document.querySelector(`[data-row="${i}"] button`).focus({preventScroll:true})
+}
+$('rows').onchange=e=>{
+  const i=Number(e.target.closest('article').dataset.row)
+  const path=report.rows[i].path
+  try{
+    apply(decide(plan,path,e.target.value),'已更新选择，可撤销')
+    document.querySelector(`[data-row="${i}"] select`)?.focus({preventScroll:true})
+  } catch(err){renderRows();tell(err.message)}
+}
+function render() {
+  const active=plan.layers.filter(l=>l.enabled).length
+  $('activeCount').textContent=`已启用 ${active} / ${plan.layers.length}`
+  $('demo').hidden=!demoActive()
+  $('demo').lastChild.textContent=plan.layers.every(l=>l.demo)?'示例方案':'含示例'
+  $('start').querySelector('span').textContent=demoActive()?'用我的设置':'新建方案'
+  $('guide').textContent=demoActive()?'按优先级合并多个 settings.json，逐项确认最终值。':'更改只在本页保留。关闭前请保存方案，以便下次更新。'
+  $('layers').innerHTML=report.layers.map(layerCard).join('')
+  $('add').disabled=plan.layers.length>=16
+  $('undo').disabled=!past.length
+  $('redo').disabled=!future.length
+  $('save').disabled=!plan.layers.length
+  const stale=report.stale
+  $('stale').hidden=!stale.length
+  $('stale').innerHTML=stale.length?`${stale.length} 个选择失效（${esc(short(stale.slice(0,3).map(r=>label(r.path)).join('、')))}）。请恢复来源，或清除这些选择后再导出。 <button class="link" id="reset">清除失效选择</button>`:''
+  if($('reset')) $('reset').onclick=()=>apply({...plan,rules:plan.rules.filter(r=>!stale.includes(r))},'已清除失效选择，可撤销')
+  const risk=report.rows.filter(r=>r.sensitive).length
+  $('risk').hidden=!risk
+  $('risk').textContent=`有 ${risk} 项疑似含隐私，默认不导出。请检查来源中的令牌、密码与个人路径。`
+  $('export').disabled=$('json').disabled=!!stale.length||!report.rows.length
+  renderRows()
+}
+
+function dialog(title,html) {
+  $('title').textContent=title
+  $('content').innerHTML=html
+  $('notice').hidden=true
+  if (!modal.open) modal.showModal()
+  modal.scrollTop=0
+  $('close').focus()
+}
+const actions=(label,id='confirm')=>`<div class="actions"><button class="cancel">取消</button><button class="primary" id="${id}">${label}</button></div>`
+$('close').onclick=()=>modal.close()
+modal.addEventListener('click',e=>{if(e.target.matches('.cancel'))modal.close()})
+modal.addEventListener('close',()=>{if(!modal.open)$('content').replaceChildren()})
+function download(name,text) {
+  const link=document.createElement('a')
+  const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'}))
+  link.href=url
+  link.download=name
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),60000)
+  modal.close()
+  tell('已请求下载，请在浏览器下载列表中查看。')
+}
+async function readFile(file,max) {
+  if (file.size>max) throw Error('文件太大，请拆分后再试。')
+  let text
+  try { text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer()) }
+  catch { throw Error('读取失败。请确认文件可访问并保存为 UTF-8。') }
+  return text
+}
+function editLayer(i=-1,fresh=false) {
+  const old=plan.layers[i]
+  const base=fresh?{format:'SettingsLayer/1',layers:[],rules:[]}:plan
+  const note=fresh?'应用后从这个来源开始新方案，原方案可撤销恢复。':
+    demoActive()?'当前含示例。要从自己的文件开始，请取消并点「用我的设置」。':'替换同一来源会保留逐项选择，并按新内容重新计算。'
+  dialog(old?'编辑来源':fresh?'用我的设置新建方案':'添加来源',`
+    <p>${note}</p>
+    <label class="field">来源名称<input id="name" maxlength="32" autocomplete="off" placeholder="例如 团队、项目、个人"></label>
+    <div class="line inputbar">
+      <label for="text">设置内容</label>
+      <button id="fileButton">${icon('folder')}${old?'替换文件':'读取文件'}</button>
+      <input id="sourceFile" type="file" accept=".json,.jsonc,.txt" hidden>
+    </div>
+    <textarea id="text" spellcheck="false" autocomplete="off" placeholder='粘贴完整的 settings.json，如 { "editor.tabSize": 2 }'></textarea>
+    <p class="hint">支持 //、/* */ 注释和尾逗号。读取文件会替换上方草稿，应用前请检查私人信息。</p>
+    <div role="alert" id="problem"></div>
+    <div class="actions">${old?'<button id="remove" class="danger">移除此来源</button>':''}
+      <button class="cancel">取消</button><button id="apply" class="primary">应用来源</button>
+    </div>`)
+  const name=$('name'),area=$('text'),file=$('sourceFile'),ok=$('apply'),problem=$('problem')
+  let number=1
+  while(base.layers.some(l=>l.name==='来源 '+number)) number++
+  name.value=old?.name??'来源 '+number
+  name.select()
+  let raw=old?.text??''
+  area.value=raw
+  $('fileButton').onclick=()=>file.click()
+  file.onchange=async()=>{
+    const f=file.files[0]
+    if(!f)return
+    ok.disabled=area.disabled=$('fileButton').disabled=true
+    const pick=$('fileButton')
+    try {
+      raw=await readFile(f,2097152)
+      area.value=raw
+      problem.textContent=''
+    } catch(err) {problem.textContent=err.message}
+    finally {ok.disabled=area.disabled=pick.disabled=false;file.value=''}
+  }
+  if(old) $('remove').onclick=()=>{
+    dialog('移除来源',`<p>从本方案移除「${esc(old.name)}」及未应用的草稿。原始文件不受影响，移除后可撤销。</p>${actions('确认移除')}`)
+    $('confirm').onclick=()=>{
+      apply({...plan,layers:plan.layers.filter(l=>l!==old)},'已移除来源，可撤销',true)
+      modal.close()
+    }
+  }
+  ok.onclick=()=>{
+    const text=raw.replace(/\r\n?/g,'\n')===area.value?raw:area.value
+    const layer={name:name.value.trim(),id:old?.id??newId(base.layers),enabled:old?.enabled??true,text}
+    if(old?.demo && old.text===text) layer.demo=true
+    const layers=[...base.layers]
+    layers[old?i:layers.length]=layer
+    try {
+      apply({...base,layers},'已应用来源，可在合并结果中检查',true)
+      modal.close()
+    } catch(err) {
+      problem.textContent=err.message
+      if(Number.isInteger(err.index)){
+        const pos=text.slice(0,err.index).replace(/\r\n?/g,'\n').length
+        area.focus()
+        area.setSelectionRange(pos,pos+1)
+      } else name.focus()
+      problem.scrollIntoView({block:'nearest'})
+    }
+  }
+}
+$('start').onclick=()=>editLayer(-1,true)
+$('add').onclick=()=>editLayer()
+
+$('save').onclick=()=>{
+  dialog('保存私人方案',`<p>下次用「打开方案」恢复全部来源、顺序、开关和逐项选择。文件保存在浏览器下载位置。</p>
+    <p class="warning">方案是明文，包含注释、已排除项、已停用来源和可能的令牌、账号或个人路径。请勿上传或提交到代码仓库。</p>
+    <label class="check"><input id="ack" type="checkbox">我会将方案留在私人设备上，不与他人分享</label>
+    <div role="alert" id="problem"></div>${actions('下载私人方案')}`)
+  const save=$('confirm')
+  save.disabled=true
+  $('ack').onchange=e=>save.disabled=!e.target.checked
+  save.onclick=()=>{
+    try{download('我的设置.settingslayer.json',planText(plan))}
+    catch(err){$('problem').textContent=err.message}
+  }
+}
+$('open').onclick=()=>{
+  dialog('打开方案',`<p>选择之前保存的 .settingslayer.json。载入会替换当前方案，可以撤销。单份 settings.json 请用「添加来源」。</p>
+    <label class="field">私人方案文件<input type="file" id="planFile" accept=".json"></label>
+    <p id="openInfo"></p><div id="openError" role="alert"></div>${actions('载入方案')}`)
+  const ok=$('confirm'),error=$('openError'),info=$('openInfo')
+  let current=0
+  ok.disabled=true
+  $('planFile').onchange=async e=>{
+    const id=++current, f=e.target.files[0]
+    ok.disabled=true
+    error.textContent=info.textContent=''
+    if(!f)return
+    try{
+      const loaded=loadPlan(await readFile(f,33554432))
+      if(id!==current) return
+      info.textContent=`已识别 ${loaded.layers.length} 个来源和 ${loaded.rules.length} 项选择。${loaded.layers.some(l=>l.demo)?'含示例数据。':''}`
+      ok.disabled=false
+      ok.onclick=()=>{apply(loaded,'方案已载入。编辑任一来源即可更新。',true);modal.close()}
+    } catch(err) {if(id===current)error.textContent=err.message}
+  }
+}
+function exportDialog() {
+  const risk=report.rows.filter(r=>r.sensitive).length
+  const count=report.rows.filter(r=>r.value!==undefined).length
+  dialog('预览与导出',`
+    ${demoActive()?'<p class="warning">方案含示例来源，请勿直接覆盖自己的设置。</p>':''}
+    <p>仅下载下方 JSON。先另存原文件作为备份，核对设置和可执行路径后再手动使用。分享前请复查令牌、密码和私人路径，自动识别可能遗漏。</p>
+    ${risk?`<label class="check warning"><input type="checkbox" id="include">显示并包含 ${risk} 项疑似隐私内容，仅限个人使用</label>`:''}
+    <div class="previewbar"><strong>settings.json</strong><span id="stats"></span></div>
+    <pre id="preview" tabindex="0"></pre>
+    ${actions('下载 settings.json')}`)
+  function update(){
+    const include=$('include')?.checked??false
+    const total=count-(include?0:risk)
+    $('stats').textContent=`导出 ${total} 项 · 跳过 ${report.rows.length-total} 项`
+    $('preview').textContent=exportSettings(report,include)
+    $('confirm').disabled=total===0
+    if(!total)$('stats').textContent+=' · 无可导出内容'
+  }
+  if(risk)$('include').onchange=update
+  update()
+  $('confirm').onclick=()=>download('settings.json',$('preview').textContent)
+}
+$('export').onclick=$('json').onclick=exportDialog
+$('help').onclick=$('rules').onclick=()=>{
+  dialog('使用说明与合并规则',`<div class="help">
+    <h3>第一次使用</h3>
+    <p>在示例中点开 editor.tabSize，试着保留团队的 2 或采用项目的 4。用「撤销」恢复。点「用我的设置」从自己的文件开始，继续「添加来源」叠加下一份。</p>
+    <h3>怎样决定最终值？</h3>
+    <p>从上到下合并启用的来源。不同的值标为冲突 ${icon('conflict')}，默认采用靠下的值。点开设置项可看各层原值。保留会跟随指定来源的最新值，排除会从输出删除该项，选「按优先级」可恢复自动计算。</p>
+    <p>同名对象逐项合并，数组整体替换。类型变化按先后覆盖，整项处理。null 是值。点号属于键名，[javascript] 与 [javascript][typescript] 独立。列表按末级项计数。选择失效时先恢复来源或清除失效选择。</p>
+    <h3>导出与长期更新</h3>
+    <p>先把原 settings.json 复制到安全位置。预览后下载新文件，手动核对再使用。输出不含注释，不会写入 VS Code。保存私人方案后，下次打开方案，点「编辑」→「替换文件」→「应用来源」。不会自动同步。关闭页面会清空未保存工作。</p>
+    <h3>与 VS Code 的区别</h3>
+    <p>此处只生成一份文件。VS Code 另按用户、远程、工作区、文件夹、特定语言和策略等决定实际生效值。本工具不读取扩展架构，不验证键名、适用范围或命令安全，不执行命令，也不跟随 extends 引用。请只使用可信配置。</p>
+    <p>仅本机处理。私人方案包含所有原文，不要分享。快捷键 Ctrl+Z 撤销，Ctrl+Y 重做。</p>
+    </div><div class="actions"><button id="sample">载入示例</button><button class="cancel primary">知道了</button></div>`)
+  $('sample').onclick=()=>{apply(demoPlan(),'已载入示例，可撤销恢复',true);modal.close()}
+}
+render()
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+@@license@@-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@jsHash@@'; style-src 'sha256-@@cssHash@@'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>SettingsLayer · VS Code 设置继承助手</title>
+<style>@@css@@</style>
+</head>
+<body>
+<a href="#results" class="skip">跳至合并结果</a>
+<header>
+  <div class="frame bar">
+    <div class="brand">
+      <svg width="39" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <path fill="#5140c1" d="M2 26 20 16l18 10v3L20 39 2 29Z"/>
+        <path fill="#7160ed" d="M2 18 20 8l18 10v3L20 31 2 21Z" stroke="white" stroke-width="1.8"/>
+        <path fill="#9883ff" d="M2 11 20 1l18 10v3L20 24 2 14Z" stroke="white" stroke-width="1.8"/>
+        <path fill="#6952e4" d="m20 1 18 10-18 10L2 11Z"/>
+      </svg>
+      <b>SettingsLayer</b>
+      <span>VS Code 设置继承助手</span>
+    </div>
+    <nav aria-label="方案操作">
+      <span class="local"><i data-i="shield"></i>仅本机处理</span>
+      <button class="quiet" id="help"><i data-i="help"></i>使用说明</button>
+      <button id="open"><i data-i="folder"></i>打开方案</button>
+      <button id="save"><i data-i="save"></i>保存方案</button>
+    </nav>
+  </div>
+</header>
+<main class="frame">
+  <div class="intro">
+    <div>
+      <div class="line"><h1>合并设置</h1><span id="demo" class="chip"><i data-i="lab"></i>示例方案</span></div>
+      <p id="guide">按优先级合并多个 settings.json，逐项确认最终值。</p>
+    </div>
+    <div class="actions">
+      <button id="start"><i data-i="file"></i><span>用我的设置</span></button>
+      <button class="primary" id="export"><i data-i="download"></i>导出 settings.json</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <aside>
+      <section class="panel sources">
+        <div class="heading">
+          <h2><i data-i="layers"></i>设置来源</h2>
+          <span id="activeCount"></span>
+        </div>
+        <p class="hint">按从上到下的顺序合并，越靠下优先级越高。</p>
+        <div id="layers"></div>
+        <button id="add"><i data-i="plus"></i>添加来源</button>
+      </section>
+      <section class="tip">
+        <h3><i data-i="refresh"></i>下次如何更新？</h3>
+        <p>保存方案后，下次打开它，编辑任一来源并替换文件，即可重新合并。</p>
+        <button id="rules" class="link">查看合并规则 <i data-i="right"></i></button>
+      </section>
+    </aside>
+    <section class="panel results" id="results" tabindex="-1">
+      <div class="heading">
+        <h2><i data-i="merge"></i>合并结果</h2>
+        <div class="controls">
+          <button class="quiet" id="undo" title="撤销 (Ctrl+Z)"><i data-i="undo"></i>撤销</button>
+          <button class="quiet" id="redo" title="重做 (Ctrl+Y)"><i data-i="redo"></i>重做</button>
+          <button id="json"><i data-i="code"></i>预览 JSON</button>
+        </div>
+      </div>
+      <div id="stale" class="warning" hidden></div>
+      <div id="risk" class="warning" hidden></div>
+      <div class="filters">
+        <div id="tabs" role="group" aria-label="筛选设置"></div>
+        <label class="search"><i data-i="search"></i><input id="search" type="search" aria-label="搜索设置项" placeholder="搜索设置项…" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="columns" aria-hidden="true"><span>设置项</span><span>值的变化</span><span>采用来源</span><span>处理方式</span></div>
+      <div id="rows"></div>
+      <div class="bottom"><span id="count" role="status"></span><button id="more" hidden>显示更多</button><span>点击设置项查看各层的值</span></div>
+    </section>
+  </div>
+  <footer><span><i data-i="lock"></i>离线运行 · 不上传内容，不修改原文件</span><span>SettingsLayer v@@version@@ · MIT</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+  <div class="heading"><h2 id="title"></h2><button class="quiet" id="close" aria-label="关闭"><i data-i="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>请用启用 JavaScript 的现代浏览器打开此文件。</noscript>
+<script type="module">@@js@@</script>
+</body>
+</html>
