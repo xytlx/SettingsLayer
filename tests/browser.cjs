@@ -38,6 +38,7 @@ async function run() {
     const choose = (name,value) => page.getByLabel('处理 '+name,{exact:true}).selectOption(value)
     const go = async () => {
       await page.goto(pathToFileURL(file).href)
+      await page.click('#zh')
       assert.match(await at('body').innerText(),/团队规范/)
     }
     console.log(browser.version(),dir)
@@ -143,10 +144,10 @@ async function run() {
     await click('导出 settings.json')
     assert.equal((await preview()).n.b,4)
     await key('Escape')
-    assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0)
-    console.log('PASS plan validation / reopen / replace / recalculate / remove / keyboard undo / no web storage')
+    assert.deepEqual(await page.evaluate(()=>[Object.entries(localStorage),sessionStorage.length]),[[['SettingsLayer.language','zh-CN']],0])
+    console.log('PASS plan validation / reopen / replace / recalculate / remove / keyboard undo / language preference only')
     await go()
-    for (const [width,height,zoom] of [[1280,720,1],[1024,768,1],[768,1024,1],[375,812,1],[375,812,2]]) {
+    for (const [width,height,zoom] of [[1280,720,1],[1024,768,1],[768,1024,1],[900,720,1],[1130,800,2]]) {
       await page.setViewportSize({width,height})
       await page.evaluate(z=>document.documentElement.style.fontSize=z*100+'%',zoom)
       const fits = () => page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)

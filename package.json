@@ -1,11 +1,13 @@
 {
   "name": "settingslayer",
-  "version": "0.1.1",
-  "description": "离线合并与复用 VS Code 设置",
+  "version": "0.2.0",
+  "description": "Combine editor settings and check which layer supplied each value.",
   "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test",

@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
 @@license@@-->
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <title>SettingsLayer · VS Code 设置继承助手</title>
 <style>@@css@@</style>
 </head>
-<body>
+<body data-workspace="SettingsLayer">
 <a href="#results" class="skip">跳至合并结果</a>
 <header>
   <div class="frame bar">
@@ -24,7 +24,7 @@
       <span>VS Code 设置继承助手</span>
     </div>
     <nav aria-label="方案操作">
-      <span class="local"><i data-i="shield"></i>仅本机处理</span>
+      <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><span class="local"><i data-i="shield"></i>仅本机处理</span>
       <button class="quiet" id="help"><i data-i="help"></i>使用说明</button>
       <button id="open"><i data-i="folder"></i>打开方案</button>
       <button id="save"><i data-i="save"></i>保存方案</button>
@@ -49,7 +49,17 @@
           <h2><i data-i="layers"></i>设置来源</h2>
           <span id="activeCount"></span>
         </div>
-        <p class="hint">按从上到下的顺序合并，越靠下优先级越高。</p>
+        <div class="sequence">
+          <svg viewBox="0 0 64 58" aria-hidden="true">
+            <g stroke="#fff" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M3 34 32 19 61 34v6L32 55 3 40Z" fill="#293786"/>
+              <path d="m3 23 29-15 29 15v6L32 44 3 29Z" fill="#7771d5"/>
+              <path d="M3 15 32 1l29 14v4L32 34 3 19Z" fill="#a69afb"/>
+              <path d="M3 15 32 1l29 14-29 14Z" fill="#8172de"/>
+            </g><path d="M23 14h17m-4-4 4 4-4 4" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <p class="hint">按从上到下的顺序合并，越靠下优先级越高。</p>
+        </div>
         <div id="layers"></div>
         <button id="add"><i data-i="plus"></i>添加来源</button>
       </section>
@@ -86,7 +96,7 @@
   <div id="content"></div>
 </dialog>
 <div id="notice" role="status" hidden></div>
-<noscript>请用启用 JavaScript 的现代浏览器打开此文件。</noscript>
+<noscript>Enable JavaScript to use this tool. 请用启用 JavaScript 的现代浏览器打开此文件。</noscript>
 <script type="module">@@js@@</script>
 </body>
 </html>

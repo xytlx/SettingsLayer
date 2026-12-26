@@ -1,3 +1,4 @@
+import {lx} from './locale.js';
 // Parsing never evaluates input. Dictionaries are prototype-free, including nested settings.
 const dict = () => Object.create(null)
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
@@ -11,7 +12,7 @@ export function same(a,b) {
 const check = (ok, message) => { if (!ok) throw new Error(message) }
 
 export function parse(text, limit = 524288) {
-  check(typeof text === 'string' && text.length <= limit, '文件过大或不是文本。请缩小后重试。')
+  check(typeof text === 'string' && text.length <= limit, lx("Too large or invalid text. Use a smaller file.","文件过大或不是文本。请缩小后重试。"))
   let pos = text.startsWith('\uFEFF') ? 1 : 0
   let nodes = 0
   const token = /true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y
@@ -19,7 +20,7 @@ export function parse(text, limit = 524288) {
 
   function fail(message, index = pos) {
     const lines = text.slice(0, index).split(/\r\n?|\n/)
-    const err = new Error(`第 ${lines.length} 行，第 ${lines.at(-1).length + 1} 列 · ${message}`)
+    const err = new Error(`${lx("Line ","第 ")}${lines.length}${lx(", column "," 行，第 ")}${lines.at(-1).length + 1}${lx(" · "," 列 · ")}${message}`)
     err.index = index
     throw err
   }
@@ -31,7 +32,7 @@ export function parse(text, limit = 524288) {
         while (pos < text.length && !/[\r\n]/.test(text[pos])) pos++
       } else if (text.startsWith('/*', pos)) {
         const end = text.indexOf('*/', pos + 2)
-        if (end === -1) fail('请用 */ 结束块注释。')
+        if (end === -1) fail(lx("End the block comment with */.","请用 */ 结束块注释。"))
         pos = end + 2
       } else return
     }
@@ -39,13 +40,13 @@ export function parse(text, limit = 524288) {
   function string() {
     quoted.lastIndex = pos
     const match = quoted.exec(text)
-    if (!match) fail('请检查双引号和转义字符，路径中的反斜杠要写两次。')
+    if (!match) fail(lx("Check quotes and escapes. Double backslashes in paths.","请检查双引号和转义字符，路径中的反斜杠要写两次。"))
     pos = quoted.lastIndex
     return JSON.parse(match[0])
   }
   function read(depth) {
-    if (depth > 48) fail('嵌套超过 48 层，请简化内容。')
-    if (++nodes > 100000) fail('内容过多，请拆分文件。')
+    if (depth > 48) fail(lx("Nesting exceeds 48 levels. Simplify this source.","嵌套超过 48 层，请简化内容。"))
+    if (++nodes > 100000) fail(lx("Too much data. Split the file.","内容过多，请拆分文件。"))
     skip()
     const c = text[pos]
     if (c === '"') return string()
@@ -56,20 +57,20 @@ export function parse(text, limit = 524288) {
       pos++
       skip()
       while (text[pos] !== end) {
-        if (pos === text.length) fail('请补上 ' + end)
+        if (pos === text.length) fail(lx("Add ","请补上 ") + end)
         if (isMap) {
           const start = pos
-          if (text[pos] !== '"') fail('请用英文双引号包住键名。')
+          if (text[pos] !== '"') fail(lx("Enclose keys in double quotes.","请用英文双引号包住键名。"))
           const key = string()
-          if (Object.hasOwn(out, key)) fail('键名重复，请只保留一次。', start)
+          if (Object.hasOwn(out, key)) fail(lx("Duplicate key. Keep one occurrence.","键名重复，请只保留一次。"), start)
           skip()
-          if (text[pos] !== ':') fail('键名后缺少英文冒号。')
+          if (text[pos] !== ':') fail(lx("Add a colon after the key.","键名后缺少英文冒号。"))
           pos++
           out[key] = read(depth+1)
         } else out.push(read(depth+1))
         skip()
         if (text[pos] === end) break
-        if (text[pos] !== ',') fail('请检查是否缺少英文逗号或 ' + end)
+        if (text[pos] !== ',') fail(lx("Check for a missing comma or ","请检查是否缺少英文逗号或 ") + end)
         pos++
         skip()
       }
@@ -78,18 +79,18 @@ export function parse(text, limit = 524288) {
     }
     token.lastIndex = pos
     const match = token.exec(text)
-    if (!match) fail('此处需要一个 JSON 值，文本请用双引号。')
+    if (!match) fail(lx("Enter a JSON value here. Use double quotes around text.","此处需要一个 JSON 值，文本请用双引号。"))
     const v = JSON.parse(match[0])
     if (typeof v === 'number' && (!Number.isFinite(v) || (Number.isInteger(v) && !Number.isSafeInteger(v))))
-      fail('数字超出可安全表示的范围。')
+      fail(lx("Number outside the supported range.","数字超出可安全表示的范围。"))
     pos = token.lastIndex
     return v
   }
   skip()
-  if (text[pos] !== '{') fail('请粘贴完整的设置对象，开头应为 {。')
+  if (text[pos] !== '{') fail(lx("Paste a full object starting with {.","请粘贴完整的设置对象，开头应为 {。"))
   const value = read(0)
   skip()
-  if (pos !== text.length) fail('结束大括号后还有多余内容。')
+  if (pos !== text.length) fail(lx("Remove extra content after the closing brace.","结束大括号后还有多余内容。"))
   return value
 }
 
@@ -99,26 +100,26 @@ function only(o, names) {
 
 function sources(plan) {
   check(only(plan, ['format','layers','rules']) && plan.format === 'SettingsLayer/1' &&
-    Array.isArray(plan.layers) && Array.isArray(plan.rules), '方案格式不正确。设置文件请用「添加来源」打开。')
-  check(plan.layers.length <= 16, '方案最多容纳 16 个来源。')
+    Array.isArray(plan.layers) && Array.isArray(plan.rules), lx("Invalid plan. For a settings file use Add source.","方案格式不正确。设置文件请用「添加来源」打开。"))
+  check(plan.layers.length <= 16, lx("Use up to 16 sources per plan.","方案最多容纳 16 个来源。"))
   const ids = new Set(['auto','omit']), names = new Set()
   let size = 0
   return plan.layers.map(layer => {
     check(only(layer,['id','name','text','enabled','demo']) && typeof layer.id === 'string' &&
       /^[a-zA-Z0-9_-]{1,64}$/.test(layer.id) && !ids.has(layer.id) &&
       typeof layer.enabled === 'boolean' && (!Object.hasOwn(layer,'demo') || typeof layer.demo === 'boolean') &&
-      typeof layer.text === 'string','来源标识重复或格式错误。')
+      typeof layer.text === 'string',lx("Duplicate or invalid source ID.","来源标识重复或格式错误。"))
     const {id,name,text} = layer
     check(typeof name === 'string' && name.length <= 32 && name.trim() === name && name &&
       !/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/.test(name) && !names.has(name),
-      '来源名称需为 1 至 32 个字符，不能重名或含控制字符。')
+      lx("Use a unique name of 1–32 characters without control characters.","来源名称需为 1 至 32 个字符，不能重名或含控制字符。"))
     ids.add(id)
     names.add(name)
     size += text.length
-    check(size <= 1048576, '方案内的设置总长度超过 1048576，请拆分。')
+    check(size <= 1048576, lx("Combined source length exceeds 1,048,576 characters. Split the plan.","方案内的设置总长度超过 1048576，请拆分。"))
     try {
       const value = parse(text)
-      check(value.format !== 'SettingsLayer/1', '这是方案文件，请从「打开方案」导入。')
+      check(value.format !== 'SettingsLayer/1', lx("This is a plan file. Use Open plan.","这是方案文件，请从「打开方案」导入。"))
       return {...layer,value}
     } catch (err) {
       err.message = name + ' · ' + err.message
@@ -159,9 +160,9 @@ export function analyze(plan) {
     check(only(rule,['path','choice']) && Array.isArray(rule.path) && rule.path.length > 0 &&
       rule.path.length <= 48 && rule.path.every(k=>typeof k === 'string') &&
       typeof rule.choice === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(rule.choice) && rule.choice !== 'auto',
-      '方案中的规则格式错误。')
+      lx("Invalid plan rule.","方案中的规则格式错误。"))
     const key = JSON.stringify(rule.path)
-    check(!rules.has(key), '同一项存在重复规则。')
+    check(!rules.has(key), lx("Duplicate rule for the same key.","同一项存在重复规则。"))
     rules.set(key,rule)
   }
   const rows = []
@@ -169,7 +170,7 @@ export function analyze(plan) {
   function walk(path, entries) {
     const key = JSON.stringify(path)
     work += key.length
-    check(work <= 4000000 && rows.length < 12000, '设置路径过多或过长，请拆成多个方案。')
+    check(work <= 4000000 && rows.length < 12000, lx("Too many or excessively long paths. Split the plan.","设置路径过多或过长，请拆成多个方案。"))
     const choice = rules.get(key)?.choice ?? 'auto'
     if (choice === 'auto' && entries.every(e=>object(e.value))) {
       const groups = new Map()
@@ -211,7 +212,7 @@ export function analyze(plan) {
 }
 
 export function exportSettings(report, includeSensitive = false) {
-  check(!report.stale.length, '有失效的选择，请恢复原来源或清除失效选择。')
+  check(!report.stale.length, lx("Restore missing sources or clear invalid decisions.","有失效的选择，请恢复原来源或清除失效选择。"))
   return JSON.stringify(includeSensitive ? report.full : report.safe,null,2)+'\n'
 }
 
@@ -224,25 +225,9 @@ export function loadPlan(text) {
 export function demoPlan() {
   const demo = (id,name,text) => ({id,name,text,enabled:true,demo:true})
   return { format:'SettingsLayer/1', rules:[], layers:[
-    demo('team','团队规范',`{
-  // 团队的基础设置
-  "editor.tabSize": 2,
-  "editor.formatOnSave": true,
-  "editor.fontSize": 14,
-  "files.autoSave": "off",
-  "editor.rulers": [80, 120],
-  "files.trimTrailingWhitespace": true,
-  "files.exclude": { "**/.cache": true },
-}`),
-    demo('project','项目设置',`{
-  /* 项目用四个空格缩进 */
-  "editor.tabSize": 4,
-  "editor.rulers": [100],
-  "editor.formatOnSave": true,
-  "files.exclude": { "**/dist": true },
-  "[markdown]": { "editor.wordWrap": "on" }
-}`),
-    demo('personal','个人偏好',`{
+    demo('team',lx("Team defaults","团队规范"),`${lx("{\n  // Team defaults\n  \"editor.tabSize\": 2,\n  \"editor.formatOnSave\": true,\n  \"editor.fontSize\": 14,\n  \"files.autoSave\": \"off\",\n  \"editor.rulers\": [80, 120],\n  \"files.trimTrailingWhitespace\": true,\n  \"files.exclude\": { \"**/.cache\": true },\n}","{\n  // 团队的基础设置\n  \"editor.tabSize\": 2,\n  \"editor.formatOnSave\": true,\n  \"editor.fontSize\": 14,\n  \"files.autoSave\": \"off\",\n  \"editor.rulers\": [80, 120],\n  \"files.trimTrailingWhitespace\": true,\n  \"files.exclude\": { \"**/.cache\": true },\n}")}`),
+    demo('project',lx("Project","项目设置"),`${lx("{\n  /* Four spaces for this project */\n  \"editor.tabSize\": 4,\n  \"editor.rulers\": [100],\n  \"editor.formatOnSave\": true,\n  \"files.exclude\": { \"**/dist\": true },\n  \"[markdown]\": { \"editor.wordWrap\": \"on\" }\n}","{\n  /* 项目用四个空格缩进 */\n  \"editor.tabSize\": 4,\n  \"editor.rulers\": [100],\n  \"editor.formatOnSave\": true,\n  \"files.exclude\": { \"**/dist\": true },\n  \"[markdown]\": { \"editor.wordWrap\": \"on\" }\n}")}`),
+    demo('personal',lx("Personal","个人偏好"),`{
   "editor.fontSize": 16,
   "files.autoSave": "afterDelay",
   "editor.minimap.enabled": false,
