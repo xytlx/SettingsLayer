@@ -1,6 +1,6 @@
 {
   "name": "settingslayer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Combine editor settings and check which layer supplied each value.",
   "type": "module",
   "private": true,

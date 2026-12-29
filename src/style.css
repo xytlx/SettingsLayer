@@ -1,6 +1,6 @@
 :root{
   --paper:#fff;--ink:#1c2235;--body:#434c63;--muted:#657089;--stroke:#dfe3ee;
-  --purple:#5942d8;--faint:#f0edff;--bg:#f6f7fb;--danger:#b9263d;
+  --purple:#5942d8;--faint:#f0edff;--bg:#f6f7fb;--danger:#8036d6;
   --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
   font-family:"Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
   color:var(--ink);background:var(--bg);line-height:1.55
@@ -65,8 +65,8 @@ aside{min-width:0;display:grid;gap:18px}
 .c0{--hue:#6043ce;--tint:#f0ebff}
 .c1{--hue:#215db6;--tint:#eaf3ff}
 .c2{--hue:#087665;--tint:#e1f7ef}
-.c3{--hue:#975619;--tint:#fff3db}
-.c4{--hue:#b5275b;--tint:#fff0f5}
+.c3{--hue:#235ed5;--tint:#f0f4fe}
+.c4{--hue:#8036d4;--tint:#f0f4fa}
 .layer.off{--hue:#657089;--tint:#e9ecf4;background:#f9fafd;color:var(--muted)}
 .stamp{background:var(--tint);color:var(--hue);border-radius:11px;justify-content:center;width:42px;height:42px}
 .stamp .icon{width:23px;height:23px}
@@ -100,7 +100,7 @@ aside{min-width:0;display:grid;gap:18px}
 #tabs{gap:4px;flex-wrap:wrap}
 #tabs button{gap:7px;font-size:.85rem;font-weight:550;color:#59647c;padding:6px 11px;min-height:36px}
 #tabs button span{font-family:"Segoe UI",sans-serif;font-size:.765rem;line-height:1.55;min-width:20px;padding:0 5px;border-radius:6px;background:#f0f2f7}
-#tabs [data-filter=conflict] span{color:#975307;background:#fff1d8}
+#tabs [data-filter=conflict] span{color:#1559e2;background:#edf2fd}
 #tabs [aria-pressed=true]{background:var(--faint);color:var(--purple)}
 #tabs [aria-pressed=true] span{background:#ded8ff;color:#5133c7}
 #tabs button:hover{border-color:transparent}
@@ -117,8 +117,8 @@ aside{min-width:0;display:grid;gap:18px}
 .key{justify-content:flex-start;text-align:left;gap:7px;font:550 .89rem/1.55 var(--mono);color:#28314a;padding:0;overflow-wrap:anywhere}
 .key>span{min-width:0}
 .key .icon{color:#8490aa;width:14px;height:15px;stroke-width:2}
-.key .conflict{flex:none;display:inline-flex;justify-content:center;align-items:center;background:#fff1d8;border-radius:6px;width:21px;height:21px}
-.key .conflict .icon{color:#b46305;stroke-width:2.3;width:14px}
+.key .conflict{flex:none;display:inline-flex;justify-content:center;align-items:center;background:#edf2fd;border-radius:6px;width:21px;height:21px}
+.key .conflict .icon{color:#3471ec;stroke-width:2.3;width:14px}
 .key:hover:not(:disabled){border-color:transparent;background:none}
 .change{gap:8px;font:.89rem/1.5 var(--mono);flex-wrap:wrap}
 .change del{color:#6e7890}
@@ -137,7 +137,7 @@ select{appearance:none;width:100%;min-height:34px;padding:6px 25px 6px 10px;bord
 .trace pre{min-width:0}
 .bottom{min-height:48px;padding:10px var(--pad)}
 .empty{padding:60px 10px;text-align:center;color:var(--muted)}
-.warning{background:#fff6e3;color:#854a0c;padding:12px 15px;border-radius:9px;font-size:.865rem;overflow-wrap:anywhere}
+.warning{background:#e4fbfd;color:#134fc8;padding:12px 15px;border-radius:9px;font-size:.865rem;overflow-wrap:anywhere}
 .results .warning{margin:0 var(--pad) 12px}
 footer{padding:22px 0 36px}
 footer span{gap:6px}
@@ -157,7 +157,7 @@ textarea,pre{font:.9rem/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anyw
 textarea{padding:13px;resize:vertical;width:100%;height:clamp(150px,32vh,360px);background:#f9faff;margin-top:-6px;tab-size:2}
 textarea+.hint{margin:-5px 0 0}
 [role=alert]:empty{display:none}
-[role=alert]{color:var(--danger);background:#fff1f3;padding:10px;border-radius:9px}
+[role=alert]{color:var(--danger);background:#f1f5fa;padding:10px;border-radius:9px}
 .actions .danger{margin-right:auto;color:var(--danger)}
 .check{display:flex;align-items:flex-start;gap:9px}
 .check input{accent-color:var(--purple);width:18px;height:18px;flex:none;margin:2px 0 0}
@@ -284,7 +284,7 @@ button.primary:hover:not(:disabled){background:#3f2c96}
 .trace{background:linear-gradient(125deg,#f1f3fb,#f5f4fc);border:1px solid #e1e4f0}
 .trace pre{background:#fff;padding:3px 8px;border-radius:6px}
 #tabs [aria-pressed=true]{box-shadow:inset 0 0 0 1px #d9d2f6}
-#tabs [data-filter=conflict] span{color:#864200}
+#tabs [data-filter=conflict] span{color:#124cbf}
 .tip p{color:#505775}
 @media(max-width:1200px){.brand span{display:none}.workspace{grid-template-columns:275px minmax(0,1fr)}.intro>div:first-child{max-width:50%}.bar{gap:9px}.intro p{max-width:52ch}}
 @media(max-width:960px){.bar nav{gap:6px}.local{display:none}.workspace{grid-template-columns:1fr}.intro>div:first-child{max-width:none}}

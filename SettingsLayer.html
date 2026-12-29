@@ -26,11 +26,11 @@ SOFTWARE.
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3lgIpK68KwF49MPZiJRt17FHitEIwnfTTPJTgx96b7g='; style-src 'sha256-hMTs05WdBqCagZc1unUieRM2RvlOuEpIDtYhI7/16gg='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3lgIpK68KwF49MPZiJRt17FHitEIwnfTTPJTgx96b7g=' 'sha256-QJ4JCc0dG5TESQrGHmW0mIwvRJ70x8dfU6APNFRlg/s='; style-src 'sha256-vlrRnuvx2Dqtn49urgR0cLzkA9L3IDFPjX/yQcHI7RM=' 'sha256-wTghMXJYE/J3tM4uw5O+wmnrVa+37/CAnfKk6U7AOTU='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>SettingsLayer · VS Code 设置继承助手</title>
 <style>:root{
   --paper:#fff;--ink:#1c2235;--body:#434c63;--muted:#657089;--stroke:#dfe3ee;
-  --purple:#5942d8;--faint:#f0edff;--bg:#f6f7fb;--danger:#b9263d;
+  --purple:#5942d8;--faint:#f0edff;--bg:#f6f7fb;--danger:#8036d6;
   --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
   font-family:"Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
   color:var(--ink);background:var(--bg);line-height:1.55
@@ -95,8 +95,8 @@ aside{min-width:0;display:grid;gap:18px}
 .c0{--hue:#6043ce;--tint:#f0ebff}
 .c1{--hue:#215db6;--tint:#eaf3ff}
 .c2{--hue:#087665;--tint:#e1f7ef}
-.c3{--hue:#975619;--tint:#fff3db}
-.c4{--hue:#b5275b;--tint:#fff0f5}
+.c3{--hue:#235ed5;--tint:#f0f4fe}
+.c4{--hue:#8036d4;--tint:#f0f4fa}
 .layer.off{--hue:#657089;--tint:#e9ecf4;background:#f9fafd;color:var(--muted)}
 .stamp{background:var(--tint);color:var(--hue);border-radius:11px;justify-content:center;width:42px;height:42px}
 .stamp .icon{width:23px;height:23px}
@@ -130,7 +130,7 @@ aside{min-width:0;display:grid;gap:18px}
 #tabs{gap:4px;flex-wrap:wrap}
 #tabs button{gap:7px;font-size:.85rem;font-weight:550;color:#59647c;padding:6px 11px;min-height:36px}
 #tabs button span{font-family:"Segoe UI",sans-serif;font-size:.765rem;line-height:1.55;min-width:20px;padding:0 5px;border-radius:6px;background:#f0f2f7}
-#tabs [data-filter=conflict] span{color:#975307;background:#fff1d8}
+#tabs [data-filter=conflict] span{color:#1559e2;background:#edf2fd}
 #tabs [aria-pressed=true]{background:var(--faint);color:var(--purple)}
 #tabs [aria-pressed=true] span{background:#ded8ff;color:#5133c7}
 #tabs button:hover{border-color:transparent}
@@ -147,8 +147,8 @@ aside{min-width:0;display:grid;gap:18px}
 .key{justify-content:flex-start;text-align:left;gap:7px;font:550 .89rem/1.55 var(--mono);color:#28314a;padding:0;overflow-wrap:anywhere}
 .key>span{min-width:0}
 .key .icon{color:#8490aa;width:14px;height:15px;stroke-width:2}
-.key .conflict{flex:none;display:inline-flex;justify-content:center;align-items:center;background:#fff1d8;border-radius:6px;width:21px;height:21px}
-.key .conflict .icon{color:#b46305;stroke-width:2.3;width:14px}
+.key .conflict{flex:none;display:inline-flex;justify-content:center;align-items:center;background:#edf2fd;border-radius:6px;width:21px;height:21px}
+.key .conflict .icon{color:#3471ec;stroke-width:2.3;width:14px}
 .key:hover:not(:disabled){border-color:transparent;background:none}
 .change{gap:8px;font:.89rem/1.5 var(--mono);flex-wrap:wrap}
 .change del{color:#6e7890}
@@ -167,7 +167,7 @@ select{appearance:none;width:100%;min-height:34px;padding:6px 25px 6px 10px;bord
 .trace pre{min-width:0}
 .bottom{min-height:48px;padding:10px var(--pad)}
 .empty{padding:60px 10px;text-align:center;color:var(--muted)}
-.warning{background:#fff6e3;color:#854a0c;padding:12px 15px;border-radius:9px;font-size:.865rem;overflow-wrap:anywhere}
+.warning{background:#e4fbfd;color:#134fc8;padding:12px 15px;border-radius:9px;font-size:.865rem;overflow-wrap:anywhere}
 .results .warning{margin:0 var(--pad) 12px}
 footer{padding:22px 0 36px}
 footer span{gap:6px}
@@ -187,7 +187,7 @@ textarea,pre{font:.9rem/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anyw
 textarea{padding:13px;resize:vertical;width:100%;height:clamp(150px,32vh,360px);background:#f9faff;margin-top:-6px;tab-size:2}
 textarea+.hint{margin:-5px 0 0}
 [role=alert]:empty{display:none}
-[role=alert]{color:var(--danger);background:#fff1f3;padding:10px;border-radius:9px}
+[role=alert]{color:var(--danger);background:#f1f5fa;padding:10px;border-radius:9px}
 .actions .danger{margin-right:auto;color:var(--danger)}
 .check{display:flex;align-items:flex-start;gap:9px}
 .check input{accent-color:var(--purple);width:18px;height:18px;flex:none;margin:2px 0 0}
@@ -314,7 +314,7 @@ button.primary:hover:not(:disabled){background:#3f2c96}
 .trace{background:linear-gradient(125deg,#f1f3fb,#f5f4fc);border:1px solid #e1e4f0}
 .trace pre{background:#fff;padding:3px 8px;border-radius:6px}
 #tabs [aria-pressed=true]{box-shadow:inset 0 0 0 1px #d9d2f6}
-#tabs [data-filter=conflict] span{color:#864200}
+#tabs [data-filter=conflict] span{color:#124cbf}
 .tip p{color:#505775}
 @media(max-width:1200px){.brand span{display:none}.workspace{grid-template-columns:275px minmax(0,1fr)}.intro>div:first-child{max-width:50%}.bar{gap:9px}.intro p{max-width:52ch}}
 @media(max-width:960px){.bar nav{gap:6px}.local{display:none}.workspace{grid-template-columns:1fr}.intro>div:first-child{max-width:none}}
@@ -400,7 +400,7 @@ button.primary:hover:not(:disabled){background:#3f2c96}
       <div class="bottom"><span id="count" role="status"></span><button id="more" hidden>显示更多</button><span>点击设置项查看各层的值</span></div>
     </section>
   </div>
-  <footer><span><i data-i="lock"></i>离线运行 · 不上传内容，不修改原文件</span><span>SettingsLayer v0.2.0 · MIT</span></footer>
+  <footer><span><i data-i="lock"></i>离线运行 · 不上传内容，不修改原文件</span><span>SettingsLayer v0.2.1 · MIT</span></footer>
 </main>
 <dialog id="modal" aria-labelledby="title">
   <div class="heading"><h2 id="title"></h2><button class="quiet" id="close" aria-label="关闭"><i data-i="close"></i></button></div>
@@ -1108,5 +1108,109 @@ lxInstall(()=>{
 })
 render()
 </script>
+<style>
+:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable]):focus-visible{
+ outline:3px solid #2256ca!important;outline-offset:2px!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #fff!important
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+dialog[data-lx-find][open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(440px,90vw)!important;height:fit-content!important;max-height:88vh!important;box-sizing:border-box!important;padding:22px!important;border:1px solid #aac4ee!important;border-radius:18px!important;background:#fff!important;color:#142849!important;box-shadow:0 18px 68px #09163240!important;text-align:left!important;font:16px/1.5 system-ui,sans-serif!important;overflow:auto!important}
+dialog[data-lx-find]::backdrop{background:#07172b80!important}
+dialog[data-lx-find] strong{font-size:19px;color:#142849!important}
+dialog[data-lx-find] :is(input,button,small,div){position:static!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;letter-spacing:normal!important;text-transform:none!important;font:15px/1.4 system-ui,sans-serif!important;text-align:left!important;color:#142849!important}
+dialog[data-lx-find] input,dialog[data-lx-find] button{height:auto!important;background:#f1f6fd!important;margin:0!important;padding:8px 12px!important;min-height:36px!important;border-radius:8px!important;border:1px solid transparent!important;white-space:normal!important;overflow-wrap:anywhere!important;cursor:pointer!important}
+dialog[data-lx-find]>button{float:right!important;width:auto!important}
+dialog[data-lx-find] input{display:block!important;width:100%!important;margin:18px 0 10px!important;border-color:#6982ad!important;background:#fff!important;cursor:text!important}
+dialog[data-lx-find] input::placeholder{color:#4a6386!important}
+dialog[data-lx-find] div{display:block!important;max-height:38vh!important;margin:6px -6px!important;padding:6px!important;overflow:auto!important}
+dialog[data-lx-find] button[data-target]{display:block!important;width:100%!important;margin-bottom:6px!important}
+dialog[data-lx-find] button:is(:hover,:focus-visible){background:#173f8a!important;color:#fff!important}
+dialog[data-lx-find] small{display:block!important;font-size:13px!important;color:#455b7c!important}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight!important}}
+</style><script>(function installControlFinder(){
+  const keys = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[contenteditable=true],[tabindex],[role=button]';
+  let dlg;
+  function open(){
+    if(dlg || document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
+    const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+    const previous = document.activeElement;
+    const items=[];
+    for(const el of document.querySelectorAll(keys)){
+      if(el.tabIndex<0 || el.matches(':disabled,[aria-disabled=true]') || el.closest('[hidden],[inert],[aria-hidden=true]') || !el.getClientRects().length || getComputedStyle(el).visibility!=='visible')continue;
+      const label = el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.title ||
+        el.getAttribute('placeholder') || (el.matches('button,a,summary,[role=button]') ? el.textContent : '') || el.name || el.id;
+      if(!label)continue;
+      const text=label.trim().replace(/\s+/g,' ').slice(0,112);
+      if(text)items.push({el,text});
+    }
+    dlg=document.createElement('dialog');
+    dlg.setAttribute('data-lx-find','');
+    const heading=zh?'查找操作':'Find a control';
+    dlg.setAttribute('aria-label',heading);
+    function child(type,text,parent=dlg){
+      const e=document.createElement(type);
+      if(text)e.textContent=text;
+      parent.append(e);return e;
+    }
+    child('strong',heading);
+    const close=child('button',zh?'关闭':'Close');
+    close.type='button';
+    close.addEventListener('click',dismiss);
+    const input=child('input');
+    input.setAttribute('aria-label',heading);
+    input.autocomplete='off'; input.spellcheck=false;
+    input.placeholder=zh?'输入按钮或输入框名称':'Search buttons and fields';
+    const info=child('small');
+    info.setAttribute('role','status');
+    const list=child('div');
+    const hint=child('small',zh?'回车只移动焦点，Esc 返回。':'Enter moves focus only. Esc returns.');
+    const box=dlg;
+    for(const type of ['click','input','change','keyup'])box.addEventListener(type,e=>e.stopPropagation());
+    function dismiss(){
+      if(!box.open)return;
+      box.close();box.remove();dlg=null;
+      if(previous?.isConnected)previous.focus({preventScroll:true});
+    }
+    function go(el){
+      if(!el?.isConnected)return;
+      dismiss();
+      el.focus({preventScroll:true});
+      el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+    function render(){
+      list.replaceChildren();
+      const terms=input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const matches=items.filter(row=>terms.every(t=>row.text.toLowerCase().includes(t)));
+      info.textContent=matches.length?(zh?matches.length+' 个匹配项':matches.length+' matches'):(zh?'没有匹配项，试试更短的词。':'No match. Try a shorter term.');
+      for(const row of matches){
+        const b=child('button',row.text,list);
+        b.type='button';b.setAttribute('data-target','');
+        b.addEventListener('click',()=>go(row.el));
+      }
+    }
+    input.addEventListener('input',render);
+    box.addEventListener('keydown',event=>{
+      if(event.isComposing)return;
+      event.stopPropagation();
+      if(event.key==='Escape'){event.preventDefault();dismiss();return;}
+      if(event.key==='Enter'&&event.target===input){event.preventDefault();list.firstElementChild?.click();return;}
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        const down=event.key==='ArrowDown';
+        const next=event.target===input?(down?list.firstElementChild:list.lastElementChild):(down?event.target.nextElementSibling:event.target.previousElementSibling);
+        (next?.matches('button[data-target]')?next:input).focus();
+      }
+    },true);
+    box.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+    box.addEventListener('close',()=>{if(dlg===box){box.remove();dlg=null;}},{once:true});
+    document.body.append(box);render();box.showModal();input.focus();
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && !e.isComposing && (e.code==='Slash'||e.key==='/')){
+      e.preventDefault();e.stopImmediatePropagation();open();
+    }
+  },true);
+})();</script>
 </body>
 </html>

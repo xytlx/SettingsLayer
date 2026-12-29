@@ -1,3 +1,4 @@
+import addFinder from './workspace.cjs';
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
@@ -9,7 +10,8 @@ const js = ['locale.js','core.mjs','ui.mjs'].map(name=>read('src/'+name).replace
 assert.ok(!/<\/script/i.test(js) && !/<\/style/i.test(css))
 const digest = text=>createHash('sha256').update(text).digest('base64')
 const data = {css, js, version, license:read('LICENSE'), cssHash:digest(css), jsHash:digest(js)}
-const html = read('src/index.html').replace(/@@(\w+)@@/g,(_,key)=>data[key])
+let html= read('src/index.html').replace(/@@(\w+)@@/g,(_,key)=>data[key])
+html = addFinder(html);
 if (process.argv.includes('--check')) assert.ok(read('SettingsLayer.html') === html,'Run node build.mjs to rebuild the app')
 else writeFileSync(new URL('SettingsLayer.html',import.meta.url),html)
 console.log('SettingsLayer',version,Buffer.byteLength(html),'bytes',digest(html))
